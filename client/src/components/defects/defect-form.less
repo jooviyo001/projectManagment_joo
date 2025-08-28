@@ -1,0 +1,355 @@
+﻿.defect-form-dialog {
+  .el-dialog__body {
+    padding: 20px 24px;
+  }
+
+  .form-progress {
+    margin-bottom: 24px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    
+    .el-steps {
+      .el-step__title {
+        font-size: 14px;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .defect-form {
+    &.step-form {
+      .form-step {
+        min-height: 400px;
+      }
+    }
+
+    .step-header {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e4e7ed;
+      
+      h3 {
+        margin: 0 0 8px 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: #303133;
+      }
+      
+      p {
+        margin: 0;
+        font-size: 14px;
+        color: #606266;
+      }
+    }
+
+    .el-form-item {
+      margin-bottom: 20px;
+      
+      .el-form-item__label {
+        font-weight: 500;
+        color: #303133;
+      }
+    }
+
+    // 鐢ㄦ埛閫夋嫨鏍峰紡
+    .user-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      
+      .user-name {
+        font-weight: 500;
+        color: #303133;
+      }
+      
+      .user-role {
+        font-size: 12px;
+        color: #909399;
+        margin-left: auto;
+      }
+    }
+
+    // 绫诲瀷鍥炬爣鏍峰紡
+    .type-icon {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 8px;
+      
+      &.type-bug {
+        background-color: #f56c6c;
+      }
+      
+      &.type-ui_bug {
+        background-color: #e6a23c;
+      }
+      
+      &.type-performance {
+        background-color: #409eff;
+      }
+      
+      &.type-security {
+        background-color: #f78989;
+      }
+      
+      &.type-compatibility {
+        background-color: #67c23a;
+      }
+    }
+
+    // 浼樺厛绾у窘绔犳牱寮?    .priority-badge {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 8px;
+      
+      &.priority-critical {
+        background-color: #f56c6c;
+      }
+      
+      &.priority-high {
+        background-color: #e6a23c;
+      }
+      
+      &.priority-medium {
+        background-color: #409eff;
+      }
+      
+      &.priority-low {
+        background-color: #67c23a;
+      }
+      
+      &.priority-lowest {
+        background-color: #909399;
+      }
+    }
+
+    // 涓ラ噸绋嬪害寰界珷鏍峰紡
+    .severity-badge {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 8px;
+      
+      &.severity-blocker {
+        background-color: #f56c6c;
+      }
+      
+      &.severity-critical {
+        background-color: #e6a23c;
+      }
+      
+      &.severity-major {
+        background-color: #409eff;
+      }
+      
+      &.severity-minor {
+        background-color: #67c23a;
+      }
+    }
+
+    // 鏉ユ簮鍥炬爣鏍峰紡
+    .source-icon {
+      margin-right: 8px;
+      color: #409eff;
+    }
+
+    // 鎻忚堪鍖哄煙鏍峰紡
+    .description-wrapper {
+      .description-tips {
+        margin-bottom: 16px;
+        
+        .el-alert {
+          .tips-list {
+            margin: 0;
+            padding-left: 20px;
+            
+            li {
+              margin-bottom: 4px;
+              font-size: 13px;
+              
+              &:last-child {
+                margin-bottom: 0;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // 姝ラ瀹瑰櫒鏍峰紡
+    .steps-container {
+      .steps-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        padding: 12px 16px;
+        background: #f8f9fa;
+        border-radius: 6px;
+        
+        .steps-title {
+          font-weight: 500;
+          color: #303133;
+        }
+        
+        .add-step-btn {
+          font-size: 12px;
+        }
+      }
+      
+      .steps-list {
+        .step-item {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          margin-bottom: 12px;
+          padding: 16px;
+          background: #fff;
+          border: 1px solid #e4e7ed;
+          border-radius: 8px;
+          transition: all 0.3s;
+          
+          &:hover {
+            border-color: #409eff;
+            box-shadow: 0 2px 8px rgba(64, 158, 255, 0.1);
+          }
+          
+          .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: #409eff;
+            color: white;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 500;
+            flex-shrink: 0;
+            margin-top: 8px;
+          }
+          
+          .step-input {
+            flex: 1;
+          }
+          
+          .step-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            
+            .el-button {
+              padding: 4px;
+              
+              &.delete-btn {
+                color: #f56c6c;
+                
+                &:hover {
+                  background-color: #fef0f0;
+                }
+              }
+            }
+          }
+        }
+      }
+      
+      .empty-steps {
+        text-align: center;
+        padding: 40px 20px;
+        background: #fafafa;
+        border: 1px dashed #d9d9d9;
+        border-radius: 8px;
+      }
+    }
+
+    // 涓婁紶鍖哄煙鏍峰紡
+    .upload-demo {
+      .el-upload {
+        width: 100%;
+      }
+      
+      .el-upload-dragger {
+        width: 100%;
+        height: 120px;
+        
+        .el-icon--upload {
+          font-size: 40px;
+          color: #c0c4cc;
+          margin-bottom: 8px;
+        }
+        
+        .el-upload__text {
+          color: #606266;
+          font-size: 14px;
+        }
+      }
+    }
+  }
+
+  // 瀵硅瘽妗嗗簳閮ㄦ牱寮?  .dialog-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    .footer-left {
+      flex: 1;
+    }
+    
+    .footer-right {
+      display: flex;
+      gap: 12px;
+    }
+  }
+}
+
+// 鍝嶅簲寮忚璁?@media (max-width: 768px) {
+  .defect-form-dialog {
+    .el-dialog {
+      width: 95% !important;
+      margin: 5vh auto;
+    }
+    
+    .defect-form {
+      .el-col {
+        &[class*="span-8"],
+        &[class*="span-12"] {
+          width: 100% !important;
+          flex: 0 0 100% !important;
+        }
+      }
+      
+      .steps-container {
+        .step-item {
+          flex-direction: column;
+          
+          .step-actions {
+            flex-direction: row;
+            justify-content: center;
+          }
+        }
+      }
+    }
+  }
+}
+
+// 鍔ㄧ敾鏁堟灉
+.form-step {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,929 @@
+﻿// DefectList.vue 椤甸潰鏍峰紡 - 鍙傝€冧换鍔＄鐞嗛〉闈㈣璁℃ā寮?
+.defects-page {
+  padding: 20px;
+  min-height: 100vh;
+  background-color: transparent; /* 閫忔槑鑳屾櫙锛屾樉绀虹郴缁熻儗鏅浘鐗?*/
+  width: 100%;
+  max-width: 100%; /* 涓庝换鍔＄鐞嗛〉闈繚鎸佷竴鑷?*/
+  box-sizing: border-box;
+  overflow-x: auto;
+
+  .page-header {
+    margin-bottom: 24px;
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      max-width: 100%;
+      margin: 0 auto;
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        .header-text {
+          h1 {
+            margin: 0 0 8px 0;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--heading-color);
+          }
+
+          p {
+            margin: 0;
+            color: var(--text-2);
+            font-size: 14px;
+          }
+        }
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .el-button {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          padding: 10px 16px;
+          font-size: 14px;
+          border-radius: 8px;
+          transition: all 0.2s ease;
+
+          .el-icon {
+            font-size: 16px;
+          }
+
+          &:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(64, 158, 255, 0.3);
+          }
+        }
+      }
+    }
+  }
+
+  .defect-stats {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    color: var(--heading-color);
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+    margin-left: auto;
+    margin-right: auto;
+
+    .stats-item {
+      flex: 1;
+      text-align: center;
+      padding: 16px;
+      background-color: var(--bg-card);
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--hover);
+        transform: translateY(-2px);
+      }
+
+      .stats-number {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--heading-color);
+      }
+
+      .stats-label {
+        font-size: 14px;
+        color: var(--text-2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+
+        .el-icon {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+
+  .search-bar {
+    background-color: var(--bg-card);
+    backdrop-filter: blur(10px);
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    margin-bottom: 24px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+
+    .search-content {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+
+      .search-left {
+        flex: 1;
+        min-width: 300px;
+
+        .search-input {
+          width: 100%;
+        }
+      }
+
+      .search-right {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+
+        .filter-select {
+          min-width: 120px;
+        }
+      }
+    }
+  }
+
+  .main-content {
+    background-color: var(--bg-card);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+
+      .content-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+
+      .toolbar-left {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .toolbar-right {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+    }
+
+    .table-view {
+      .table-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        position: relative;
+        width: 100%;
+        max-width: 100vw;
+        
+        .defect-table {
+          width: 100%;
+          min-width: 1800px; // 澧炲姞鏈€灏忓搴︿互閫傚簲鎵€鏈夊垪
+          border-radius: 8px;
+          overflow: hidden;
+          
+          .el-table__cell {
+            padding: 8px 6px; // 澧炲姞宸﹀彸鍐呰竟璺?
+            
+            .cell {
+              white-space: nowrap;
+              overflow: visible;
+              text-overflow: unset;
+              word-break: keep-all;
+            }
+          }
+          
+          // 閽堝涓嶅悓鍒楃殑鐗规畩鏍峰紡
+          .el-table__header-wrapper {
+            .el-table__header {
+              th {
+                background-color: var(--bg-card);
+                font-weight: 600;
+                color: var(--heading-color);
+              }
+            }
+          }
+          
+          // 鐢ㄦ埛淇℃伅鍒楁牱寮忎紭鍖?
+          .user-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 100px;
+            
+            .user-avatar {
+              flex-shrink: 0;
+            }
+            
+            span {
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+              max-width: 80px;
+            }
+          }
+          
+          // 缂洪櫡鏍囬鍒楁牱寮?
+          .defect-title {
+            .defect-tags {
+              margin-top: 4px;
+              display: flex;
+              gap: 4px;
+              flex-wrap: wrap;
+              
+              .tag-item {
+                margin: 0;
+                font-size: 11px;
+              }
+            }
+          }
+          
+          // 鏃ユ湡鍒楁牱寮?
+          .due-date-cell {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            
+            .due-date-text {
+              font-size: 12px;
+            }
+            
+            .overdue-tag {
+              font-size: 10px;
+              padding: 1px 4px;
+            }
+          }
+        }
+        
+        // 鑷畾涔夋粴鍔ㄦ潯鏍峰紡
+        &::-webkit-scrollbar {
+          height: 8px;
+        }
+        
+        &::-webkit-scrollbar-track {
+          background: #f1f1f1;
+          border-radius: 4px;
+        }
+        
+        &::-webkit-scrollbar-thumb {
+          background: #c1c1c1;
+          border-radius: 4px;
+          
+          &:hover {
+            background: #a8a8a8;
+          }
+        }
+        
+        // 鍝嶅簲寮忚璁?
+        @media (max-width: 1920px) {
+          .defect-table {
+            min-width: 1500px;
+          }
+        }
+        
+        @media (max-width: 1600px) {
+          .defect-table {
+            min-width: 1400px;
+            
+            .el-table__cell {
+              padding: 6px 4px;
+              
+              .user-info span {
+                max-width: 70px;
+              }
+            }
+          }
+        }
+        
+        @media (max-width: 1400px) {
+          .defect-table {
+            min-width: 1200px;
+            
+            .el-table__cell {
+              padding: 6px 3px;
+              font-size: 13px;
+              
+              .user-info {
+                gap: 4px;
+                
+                span {
+                  max-width: 60px;
+                  font-size: 12px;
+                }
+              }
+              
+              .defect-tags .tag-item {
+                font-size: 10px;
+                padding: 1px 3px;
+              }
+            }
+          }
+        }
+        
+        @media (max-width: 1200px) {
+           .defect-table {
+             min-width: 1000px;
+             
+             .el-table__cell {
+               padding: 4px 2px;
+               font-size: 12px;
+               
+               .user-info span {
+                 max-width: 50px;
+                 font-size: 11px;
+               }
+             }
+           }
+         }
+         
+         // 骞虫澘璁惧閫傞厤
+         @media (max-width: 1024px) {
+           .defect-table {
+             min-width: 900px;
+             
+             .el-table__cell {
+               padding: 3px 2px;
+               font-size: 11px;
+               
+               .user-info {
+                 gap: 3px;
+                 
+                 .user-avatar {
+                   width: 18px !important;
+                   height: 18px !important;
+                   font-size: 10px;
+                 }
+                 
+                 span {
+                   max-width: 45px;
+                   font-size: 10px;
+                 }
+               }
+               
+               .el-button-group .el-button {
+                 padding: 2px 6px;
+                 
+                 .el-icon {
+                   font-size: 12px;
+                 }
+               }
+             }
+           }
+         }
+         
+         // 绉诲姩绔€傞厤
+         @media (max-width: 768px) {
+           .defect-table {
+             min-width: 800px;
+             
+             .el-table__cell {
+               padding: 2px 1px;
+               font-size: 10px;
+               
+               .user-info {
+                 gap: 2px;
+                 
+                 .user-avatar {
+                   width: 16px !important;
+                   height: 16px !important;
+                   font-size: 9px;
+                 }
+                 
+                 span {
+                   max-width: 40px;
+                   font-size: 9px;
+                 }
+               }
+               
+               .defect-tags .tag-item {
+                 font-size: 8px;
+                 padding: 0 2px;
+               }
+               
+               .el-button-group .el-button {
+                 padding: 1px 4px;
+                 
+                 .el-icon {
+                   font-size: 10px;
+                 }
+               }
+               
+               .el-select {
+                 .el-input__inner {
+                   font-size: 10px;
+                   padding: 0 4px;
+                 }
+               }
+             }
+           }
+         }
+      }
+      
+      .el-table {
+        // 琛ㄦ牸琛屾偓鍋滄晥鏋?
+        .el-table__row {
+          transition: background-color 0.2s ease;
+          
+          &:hover {
+            background-color: var(--hover) !important;
+          }
+        }
+        
+        // 鍥哄畾鍒楅槾褰辨晥鏋?
+        .el-table__fixed-left {
+          box-shadow: 2px 0 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .el-table__fixed-right {
+          box-shadow: -2px 0 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .defect-title {
+          .defect-tags {
+            margin-top: 4px;
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+
+            .tag-item {
+              margin: 0;
+            }
+          }
+        }
+        
+        // 鍙偣鍑诲厓绱犳牱寮?
+        .clickable {
+          cursor: pointer;
+          transition: background-color 0.2s ease, box-shadow 0.2s ease;
+          
+          &:hover {
+            background-color: var(--hover);
+          }
+        }
+        
+        // 鎸夐挳缁勬牱寮忎紭鍖?
+        .el-button-group {
+          .el-button {
+            padding: 4px 8px;
+            
+            .el-icon {
+              font-size: 14px;
+            }
+          }
+        }
+        
+        // 涓嬫媺鑿滃崟鏍峰紡
+        .assign-dropdown {
+          max-width: 200px;
+          
+          .assign-search {
+            padding: 8px;
+            border-bottom: 1px solid #ebeef5;
+          }
+          
+          .assign-users {
+            max-height: 200px;
+            overflow-y: auto;
+          }
+          
+          .assign-user-item {
+            padding: 8px 12px;
+            
+            .user-info {
+              gap: 8px;
+              
+              .user-details {
+                .user-name {
+                  font-weight: 500;
+                  color: #303133;
+                }
+                
+                .user-role {
+                  font-size: 12px;
+                  color: #909399;
+                }
+              }
+            }
+          }
+        }
+        
+        // 閫炬湡鏍峰紡
+        .overdue {
+          .due-date-text {
+            color: var(--danger);
+            font-weight: 500;
+          }
+        }
+        
+        .overdue-title {
+          .el-link {
+            color: var(--danger) !important;
+          }
+        }
+
+        .user-info {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+
+          .user-avatar {
+            flex-shrink: 0;
+          }
+
+          span {
+            font-size: 14px;
+            color: #606266;
+          }
+
+          &.clickable {
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            position: relative;
+
+            &:hover {
+              background-color: #f5f7fa;
+              
+              .edit-icon {
+                opacity: 1;
+              }
+            }
+
+            .edit-icon {
+              opacity: 0;
+              transition: opacity 0.2s ease;
+              margin-left: 4px;
+              font-size: 12px;
+              color: #909399;
+            }
+          }
+        }
+
+        .clickable {
+          cursor: pointer;
+          padding: 4px 8px;
+          border-radius: 4px;
+          transition: all 0.2s ease;
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+
+          &:hover {
+            background-color: var(--hover);
+            
+            .edit-icon {
+              opacity: 1;
+            }
+          }
+
+          .edit-icon {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            font-size: 12px;
+            color: #909399;
+          }
+        }
+
+        .text-gray {
+          color: #909399;
+          font-size: 12px;
+        }
+      }
+    }
+
+    .card-view {
+      .defects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 20px;
+        margin-bottom: 20px;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+
+        .defect-card {
+          background-color: var(--bg-card);
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          padding: 16px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            border-color: var(--el-color-primary);
+          }
+
+          .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+
+            .card-title {
+              flex: 1;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+
+              .defect-id {
+                color: #909399;
+                font-size: 12px;
+                font-weight: 500;
+              }
+
+              h4 {
+                margin: 0;
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--heading-color);
+                line-height: 1.4;
+                flex: 1;
+              }
+            }
+          }
+
+          .card-content {
+            margin-bottom: 16px;
+
+            .defect-description {
+              margin: 0 0 12px 0;
+              color: var(--text-2);
+              font-size: 13px;
+              line-height: 1.5;
+              display: -webkit-box;
+              -webkit-line-clamp: 2;
+              line-clamp: 2;
+              -webkit-box-orient: vertical;
+              overflow: hidden;
+            }
+
+            .defect-tags {
+              display: flex;
+              gap: 4px;
+              flex-wrap: wrap;
+
+              .tag-item {
+                margin: 0;
+              }
+            }
+          }
+
+          .card-footer {
+            .defect-meta {
+              display: flex;
+              gap: 6px;
+              margin-bottom: 12px;
+              flex-wrap: wrap;
+            }
+
+            .defect-info {
+              display: flex;
+              flex-direction: column;
+              gap: 6px;
+
+                .project-info,
+                .time-info,
+                .assignee-info {
+                  display: flex;
+                  align-items: center;
+                  gap: 4px;
+                  font-size: 12px;
+                  color: var(--text-2);
+
+                .el-icon {
+                  font-size: 14px;
+                }
+
+                .el-avatar {
+                  flex-shrink: 0;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .pagination-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+  }
+}
+
+// 鍝嶅簲寮忚璁?
+@media (max-width: 768px) {
+  .defects-page {
+    padding: 12px;
+
+    .defect-stats {
+      flex-direction: column;
+      gap: 12px;
+
+      .stats-item {
+        padding: 12px;
+
+        .stats-number {
+          font-size: 24px;
+        }
+      }
+    }
+
+    .search-bar {
+      .search-content {
+        flex-direction: column;
+        align-items: stretch;
+
+        .search-left {
+          min-width: auto;
+        }
+
+        .search-right {
+          justify-content: stretch;
+
+          .filter-select {
+            flex: 1;
+            min-width: auto;
+          }
+        }
+      }
+    }
+
+    .main-content {
+      padding: 12px;
+
+      .content-toolbar {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+
+        .toolbar-left,
+        .toolbar-right {
+          justify-content: center;
+        }
+      }
+
+      .card-view {
+        .defects-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+  }
+}
+
+// 閫炬湡鏍峰紡 - 鏍囬鍒?
+.defect-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  
+  &.overdue-title {
+    .overdue-link {
+      color: var(--danger) !important;
+      font-weight: 500;
+    }
+    
+    .overdue-tag {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 8px;
+      
+      .el-icon {
+        font-size: 12px;
+      }
+    }
+  }
+  
+  .defect-tags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+    width: 100%;
+    
+    .tag-item {
+      font-size: 12px;
+    }
+  }
+}
+
+.due-date-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  .due-date-text {
+    flex: 1;
+  }
+  
+  .overdue-tag {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    
+    .el-icon {
+      font-size: 12px;
+    }
+  }
+  
+  &.overdue {
+    .due-date-text {
+      color: var(--danger);
+      font-weight: 500;
+    }
+  }
+}
+
+// 鏆楄壊涓婚閫傞厤
+.dark {
+  .defects-page {
+    .search-bar {
+      background-color: var(--bg-card);
+      color: var(--on-accent);
+    }
+
+    .main-content {
+      background-color: var(--bg-card);
+      color: var(--on-accent);
+
+      .content-toolbar {
+        border-bottom-color: #4c4d4f;
+      }
+
+      .card-view {
+        .defects-grid {
+          .defect-card {
+            background-color: var(--bg-card);
+            border-color: var(--border);
+            color: var(--on-accent);
+
+            &:hover {
+              border-color: #409eff;
+            }
+
+            .card-title h4 {
+              color: var(--heading-color);
+            }
+
+            .defect-description {
+              color: rgba(255, 255, 255, 0.8);
+            }
+
+            .defect-info {
+              .project-info,
+              .time-info,
+              .assignee-info {
+                color: rgba(255, 255, 255, 0.6);
+              }
+            }
+          }
+        }
+      }
+
+      .pagination-wrapper {
+        border-top-color: #4c4d4f;
+      }
+    }
+  }
+  
+  // 鏆楄壊涓婚涓嬬殑閫炬湡鏍峰紡
+  .defect-title.overdue-title {
+    .overdue-link {
+      color: var(--danger) !important;
+    }
+  }
+}

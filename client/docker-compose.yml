@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  vue-client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vue-client
+    ports:
+      - "8080:80"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    volumes:
+      # 可选：挂载自定义 nginx 配置
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # 可选：如果需要同时部署后端服务
+  # backend:
+  #   image: your-backend:latest
+  #   container_name: vue-backend
+  #   ports:
+  #     - "8000:8000"
+  #   environment:
+  #     - DATABASE_URL=postgresql://user:pass@db:5432/dbname
+  #   networks:
+  #     - app-network
+  #   depends_on:
+  #     - db
+
+  # 可选：数据库服务
+  # db:
+  #   image: postgres:13
+  #   container_name: vue-postgres
+  #   environment:
+  #     POSTGRES_DB: your_db
+  #     POSTGRES_USER: your_user
+  #     POSTGRES_PASSWORD: your_password
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+# volumes:
+#   postgres_data:

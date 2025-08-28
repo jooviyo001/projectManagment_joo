@@ -1,0 +1,394 @@
+﻿// StatsGrid 组件样式
+.modern-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); // 与项目分析保持一致的4列布局
+  gap: 24px; // 与项目分析保持一致的间距
+  margin-bottom: 32px; // 与项目分析保持一致的底部间距
+  
+  // 响应式布局 - 与项目分析保持一致
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.modern-stat-card {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: 20px; // 与项目分析卡片保持一致
+  padding: 0;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  min-height: 120px; // 稍微增加高度与项目分析保持一致
+  
+  // 亮色主题样式
+  html[data-theme="light"] & {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-elev);
+    
+    .card-content {
+      .stat-value {
+        color: var(--text-1) !important;
+        text-shadow: none;
+        font-weight: 700;
+      }
+      
+      .stat-label {
+        color: var(--text-2) !important;
+        text-shadow: none;
+        font-weight: 500;
+      }
+      
+      .stat-description {
+        color: var(--text-2) !important;
+        font-weight: 400;
+      }
+    }
+  }
+  
+  // 暗色主题样式
+  html[data-theme="dark"] & {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    
+    .card-content {
+      .stat-value {
+        color: var(--text-1) !important;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        font-weight: 700;
+      }
+      
+      .stat-label {
+        color: var(--text-2) !important;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        font-weight: 500;
+      }
+      
+      .stat-description {
+        color: var(--text-2) !important;
+        font-weight: 400;
+      }
+    }
+  }
+  
+  &:hover {
+    transform: translateY(-4px); // 与项目分析卡片保持一致的悬停效果
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    
+    // 亮色主题悬停效果
+    html[data-theme="light"] & {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    // 暗色主题悬停效果
+    html[data-theme="dark"] & {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+  }
+  
+  .card-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    
+    .background-pattern {
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 100px; // 减小背景图案的尺寸
+      height: 100px;
+      border-radius: 50%;
+      opacity: 0.08;
+      transition: all 0.3s ease;
+      
+      // 亮色主题下的背景图案
+      html[data-theme="light"] & {
+        background: linear-gradient(135deg, 
+          rgba(59, 130, 246, 0.4), 
+          rgba(147, 197, 253, 0.2));
+        opacity: 0.06;
+      }
+      
+      // 暗色主题下的背景图案
+      html[data-theme="dark"] & {
+        background: linear-gradient(135deg, var(--card-color), transparent);
+        opacity: 0.08;
+      }
+    }
+  }
+  
+  .card-content {
+    position: relative;
+    z-index: 2;
+    padding: 24px; // 与项目分析卡片保持一致的内边距
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    
+    .stat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px; // 减小标题区域的底部间距
+      
+      .stat-icon-wrapper {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: linear-gradient(135deg, 
+            var(--card-color), 
+            rgba(255, 255, 255, 0.2));
+          border-radius: inherit;
+        }
+        
+        // 亮色主题下的图标样式
+        html[data-theme="light"] & {
+          &::before {
+            background: linear-gradient(135deg, 
+              var(--card-color), 
+              color-mix(in srgb, var(--card-color) 70%, white));
+          }
+          
+          box-shadow: 
+            0 4px 12px rgba(0, 0, 0, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        
+        // 暗色主题下的图标样式
+        html[data-theme="dark"] & {
+          &::before {
+            background: linear-gradient(135deg, 
+              var(--card-color), 
+              color-mix(in srgb, var(--card-color) 50%, transparent));
+          }
+          
+          box-shadow: 
+            0 4px 12px rgba(0, 0, 0, 0.4),
+            0 0 8px rgba(var(--card-color-rgb, 139, 92, 246), 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+        
+        .stat-icon {
+          color: white;
+          font-size: 20px; // 与项目分析图标大小保持一致
+          filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+          position: relative;
+          z-index: 1;
+        }
+      }
+      
+      .stat-trend {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 6px; // 减小趋势区域的内边距
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        backdrop-filter: blur(4px);
+        
+        &.trend-up {
+          background: rgba(34, 197, 94, 0.1);
+          color: var(--success);
+          
+          html[data-theme="light"] & {
+            background: rgba(34, 197, 94, 0.1);
+            color: #059669;
+            box-shadow: 0 1px 3px rgba(34, 197, 94, 0.2);
+          }
+          
+          html[data-theme="dark"] & {
+            background: rgba(34, 197, 94, 0.2);
+            color: #34d399;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.3);
+          }
+        }
+        
+        &.trend-down {
+          background: rgba(239, 68, 68, 0.1);
+          color: var(--danger);
+          
+          html[data-theme="light"] & {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            box-shadow: 0 1px 3px rgba(239, 68, 68, 0.2);
+          }
+          
+          html[data-theme="dark"] & {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+          }
+        }
+        
+        .trend-icon {
+          font-size: 12px;
+          
+          &.trend-up {
+            color: #22c55e;
+          }
+          
+          &.trend-down {
+            color: #ef4444;
+          }
+        }
+        
+        .trend-value {
+          font-size: 10px;
+        }
+      }
+    }
+    
+    .stat-main {
+      margin-bottom: 8px; // 减小主体区域的底部间距
+      flex: 1;
+      
+      .stat-value {
+        font-size: 24px; // 与项目分析保持一致
+        font-weight: 700;
+        color: var(--text-1);
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+      
+      .stat-label {
+        font-size: 12px; // 与项目分析保持一致
+        font-weight: 500;
+        color: var(--text-2);
+        text-transform: uppercase;
+        letter-spacing: 0.5px; // 与项目分析保持一致
+      }
+    }
+    
+    .stat-footer {
+      .stat-description {
+        font-size: 14px; // 与项目分析保持一致
+        color: var(--text-2);
+        line-height: 1.4;
+      }
+    }
+  }
+  
+  // 移除复杂的发光效果，保持简洁风格与项目分析一致
+}
+
+// 响应式布局 - 针对不同屏幕尺寸调整样式
+@media (max-width: 1200px) {
+  .modern-stats-grid {
+    gap: 16px;
+  }
+  
+  .modern-stat-card {
+    min-height: 130px;
+    
+    .card-content {
+      padding: 18px;
+      
+      .stat-main {
+        .stat-value {
+          font-size: 24px;
+        }
+        
+        .stat-label {
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .modern-stats-grid {
+    grid-template-columns: repeat(2, 1fr); // 改为2列
+    gap: 12px;
+  }
+  
+  .modern-stat-card {
+    min-height: 120px;
+    
+    .card-content {
+      padding: 16px;
+      
+      .stat-header {
+        margin-bottom: 12px;
+        
+        .stat-icon-wrapper {
+          width: 40px;
+          height: 40px;
+          
+          .stat-icon {
+            font-size: 20px;
+          }
+        }
+        
+        .stat-trend {
+          padding: 2px 4px;
+          font-size: 10px;
+          
+          .trend-value {
+            font-size: 9px;
+          }
+        }
+      }
+      
+      .stat-main {
+        .stat-value {
+          font-size: 20px;
+        }
+        
+        .stat-label {
+          font-size: 11px;
+        }
+      }
+      
+      .stat-footer {
+        .stat-description {
+          font-size: 10px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .modern-stats-grid {
+    grid-template-columns: 1fr; // 改为1列
+  }
+}

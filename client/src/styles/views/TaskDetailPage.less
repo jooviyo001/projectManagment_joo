@@ -1,0 +1,95 @@
+/* TaskDetailPage 样式文件 */
+.task-detail-page {
+  // 确保页面最小高度为100vh，以覆盖整个视口
+  min-height: 100vh;
+  background-color: transparent; /* 透明背景，显示系统背景图片 */
+  padding: 20px;
+
+  .page-header {
+    margin-bottom: 24px;
+    
+    .header-content {
+      padding: 16px 24px; // 与项目管理一致的高度
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .back-button {
+      font-size: 16px;
+      color: #ffffff; // 与项目管理一致的白色按钮
+
+      &:hover {
+        color: #409eff;
+      }
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 28px; // 与项目管理一致的字体大小
+      font-weight: 600;
+      color: #ffffff; // 与项目管理一致的白色标题
+    }
+  }
+
+  .page-content {
+    // 使用flex布局，使内容区域适应剩余空间
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 24px;
+    margin: 0 auto;
+
+    .task-detail-wrapper {
+      // 设置最大高度并启用滚动条，防止内容溢出
+      max-height: calc(100vh - 180px); /* 调整值以适应头部和其他固定元素 */
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+      flex-grow: 1;
+
+      :deep(.el-dialog) {
+        position: static;
+        margin: 0;
+        width: 100% !important;
+        transform: none;
+        box-shadow: none;
+        border-radius: 0;
+
+        .el-dialog__header {
+          display: none;
+        }
+
+        .el-dialog__body {
+          padding: 24px;
+        }
+
+        .el-dialog__footer {
+          padding: 16px 24px;
+          border-top: 1px solid #e4e7ed;
+          background-color: #fafafa;
+        }
+      }
+    }
+
+    .empty-state {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 400px;
+    }
+  }
+}
+
+// 夜晚模式样式
+.main-layout.nighttime {
+  .task-detail-page {
+    .page-header {
+      .page-title {
+        color: #ffffff !important;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      }
+    }
+  }
+}

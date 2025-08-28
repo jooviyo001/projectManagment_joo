@@ -1,0 +1,242 @@
+﻿// 瀹氫箟棰滆壊鍙橀噺
+@primary-color: #409EFF;
+@success-color: #67C23A;
+@warning-color: #E6A23C;
+@danger-color: #F56C6C;
+@info-color: #909399;
+
+.user-stats-container {
+  margin-bottom: 24px;
+
+  .el-row {
+    margin: 0 !important;
+  }
+
+  .el-col {
+    padding: 0 8px !important;
+    margin-bottom: 16px;
+  }
+
+  .stats-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    height: 120px;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    &.active {
+      border-color: @primary-color;
+      box-shadow: 0 8px 25px rgba(64, 158, 255, 0.3);
+      
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, @primary-color 0%, @success-color 100%);
+      }
+    }
+
+    // 涓嶅悓绫诲瀷鐨勫崱鐗囬鑹?
+    &.total-users {
+      &.active {
+        border-color: @primary-color;
+        &::before {
+          background: @primary-color;
+        }
+      }
+      .stats-icon {
+        background: linear-gradient(135deg, rgba(64, 158, 255, 0.1) 0%, rgba(64, 158, 255, 0.2) 100%);
+        .el-icon {
+          color: @primary-color;
+        }
+      }
+    }
+
+    &.active-users {
+      &.active {
+        border-color: @success-color;
+        &::before {
+          background: @success-color;
+        }
+      }
+      .stats-icon {
+        background: linear-gradient(135deg, rgba(103, 194, 58, 0.1) 0%, rgba(103, 194, 58, 0.2) 100%);
+        .el-icon {
+          color: @success-color;
+        }
+      }
+    }
+
+    &.admin-users {
+      &.active {
+        border-color: @warning-color;
+        &::before {
+          background: @warning-color;
+        }
+      }
+      .stats-icon {
+        background: linear-gradient(135deg, rgba(230, 162, 60, 0.1) 0%, rgba(230, 162, 60, 0.2) 100%);
+        .el-icon {
+          color: @warning-color;
+        }
+      }
+    }
+
+    &.inactive-users {
+      &.active {
+        border-color: @danger-color;
+        &::before {
+          background: @danger-color;
+        }
+      }
+      .stats-icon {
+        background: linear-gradient(135deg, rgba(245, 108, 108, 0.1) 0%, rgba(245, 108, 108, 0.2) 100%);
+        .el-icon {
+          color: @danger-color;
+        }
+      }
+    }
+
+    .stats-content {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 100%;
+      padding: 20px;
+
+      .stats-icon {
+        flex-shrink: 0;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+
+        .el-icon {
+          font-size: 28px;
+          transition: all 0.3s ease;
+        }
+      }
+
+      .stats-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        .stats-number {
+          font-size: 32px;
+          font-weight: 700;
+          color: var(--heading-color);
+          line-height: 1;
+          margin-bottom: 6px;
+          font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .stats-label {
+          font-size: 14px;
+          color: var(--el-text-color-secondary);
+          font-weight: 500;
+          line-height: 1;
+        }
+      }
+    }
+
+    // Element Plus 鍗＄墖鏍峰紡閲嶅啓
+    :deep(.el-card__body) {
+      padding: 0 !important;
+      height: 100%;
+    }
+  }
+}
+
+// 鍝嶅簲寮忚璁?
+@media (max-width: 768px) {
+  .user-stats-container {
+    .el-col {
+      padding: 0 6px !important;
+      margin-bottom: 12px;
+    }
+
+    .stats-card {
+      height: 100px;
+
+      .stats-content {
+        padding: 16px;
+        gap: 12px;
+
+        .stats-icon {
+          width: 48px;
+          height: 48px;
+          border-radius: 12px;
+
+          .el-icon {
+            font-size: 24px;
+          }
+        }
+
+        .stats-info {
+          .stats-number {
+            font-size: 24px;
+            margin-bottom: 4px;
+          }
+
+          .stats-label {
+            font-size: 12px;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .user-stats-container {
+    .el-col {
+      padding: 0 4px !important;
+      margin-bottom: 8px;
+    }
+
+    .stats-card {
+      height: 90px;
+
+      .stats-content {
+        padding: 12px;
+        gap: 10px;
+
+        .stats-icon {
+          width: 40px;
+          height: 40px;
+          border-radius: 10px;
+
+          .el-icon {
+            font-size: 20px;
+          }
+        }
+
+        .stats-info {
+          .stats-number {
+            font-size: 20px;
+            margin-bottom: 2px;
+          }
+
+          .stats-label {
+            font-size: 11px;
+          }
+        }
+      }
+    }
+  }
+}

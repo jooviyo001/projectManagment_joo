@@ -1,0 +1,293 @@
+﻿// OrganizationList 缁勪欢鏍峰紡
+.organization-list {
+  .list-content {
+    position: relative;
+    height: 100%;
+    
+    .table-with-actions {
+      display: flex;
+      height: 100%;
+      
+      .table-container {
+         flex: 1;
+         overflow-x: auto;
+         overflow-y: hidden;
+         position: relative;
+         
+         .main-table {
+           width: 100%;
+           min-width: 1200px; // 璁剧疆琛ㄦ牸鏈€灏忓搴︼紝纭繚鎵€鏈夊垪閮芥湁瓒冲绌洪棿
+           
+           .el-table__cell {
+             padding: 8px 4px;
+             
+             .cell {
+               white-space: nowrap;
+               overflow: visible; // 鍏佽鍐呭鏄剧ず
+               text-overflow: unset; // 纭繚涓嶆樉绀虹渷鐣ュ彿
+             }
+           }
+         }
+       }
+      
+      // 鎷栨嫿鍒嗛殧鏉?
+      .resize-handle {
+        width: 6px;
+        cursor: col-resize;
+        background-color: #f0f0f0;
+        border-left: 1px solid #ebeef5;
+        border-right: 1px solid #ebeef5;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s;
+        
+        &:hover {
+          background-color: #e6e6e6;
+        }
+        
+        .resize-line {
+          width: 2px;
+          height: 30px;
+          background-color: #ccc;
+          border-radius: 1px;
+        }
+      }
+      
+      .actions-panel {
+        width: 280px;
+        flex-shrink: 0;
+        border: 1px solid #ebeef5;
+        border-left: none;
+        
+        .actions-header {
+          height: 40px;
+          line-height: 40px;
+          text-align: center;
+          background-color: var(--bg-card);
+          border-bottom: 1px solid var(--border);
+          font-weight: 500;
+          color: var(--heading-color);
+        }
+        
+        .actions-list {
+          .action-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #ebeef5;
+            background-color: #fff;
+            
+            &:nth-child(even) {
+              background-color: #fafafa;
+            }
+            
+            .action-buttons {
+              display: flex;
+              gap: 4px;
+              flex-wrap: nowrap;
+              justify-content: center;
+              padding: 0 4px;
+              
+              .el-button {
+                margin: 0;
+                font-size: 11px;
+                padding: 4px 6px;
+                min-width: 60px;
+                
+                .button-text {
+                  display: inline;
+                }
+                
+                @media (max-width: 1200px) {
+                  .button-text {
+                    display: none;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    
+    .el-table {
+      width: 100%;
+      min-width: 850px; // 璋冩暣鏈€灏忓搴﹂€傚簲浼樺寲鍚庣殑鍒楀
+      table-layout: fixed; // 浣跨敤鍥哄畾甯冨眬浠ユ敮鎸佸浐瀹氬垪
+      
+
+      
+      // 鍒楀搴︿紭鍖?
+      .el-table__header-wrapper,
+      .el-table__body-wrapper {
+        .el-table__cell {
+          padding: 8px 4px; // 鍑忓皯鍐呰竟璺濅互鑺傜渷绌洪棿
+          
+          &:first-child {
+            padding-left: 8px;
+          }
+          
+          &:last-child {
+            padding-right: 8px;
+          }
+        }
+      }
+      
+      // 纭繚鏂囨湰涓嶄細婧㈠嚭
+      .el-table__cell {
+        .cell {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+    }
+  }
+}
+
+.org-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  .org-icon {
+    font-size: 16px;
+    
+    &.company { color: #409eff; }
+    &.department { color: #67c23a; }
+    &.team { color: #e6a23c; }
+    &.group { color: #909399; }
+  }
+  
+  .org-name {
+    flex: 1;
+    font-weight: 500;
+  }
+  
+  .root-tag {
+    font-size: 10px;
+    padding: 0 4px;
+    height: 16px;
+    line-height: 16px;
+  }
+}
+
+.org-code {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  background-color: #f5f7fa;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+// 鎴愬憳鏁伴噺寰界珷鏍峰紡
+.member-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  
+  .el-icon {
+    font-size: 16px;
+    color: #909399;
+  }
+}
+
+// 鍏ㄥ眬寰界珷鏍峰紡淇
+:deep(.el-badge) {
+  position: relative !important;
+  
+  .el-badge__content {
+    position: absolute !important;
+    top: -8px !important;
+    right: -12px !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    line-height: 20px !important;
+    font-size: 12px !important;
+    padding: 0 4px !important;
+    border-radius: 10px !important;
+    z-index: 10 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+  
+  // 纭繚寰界珷鍐呭涓嶈閬尅
+  .el-badge__content.is-fixed {
+    position: absolute !important;
+    transform: none !important;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 40px;
+  padding: 4px 0;
+  
+  .el-button {
+    padding: 8px 12px;
+    font-size: 12px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    min-height: 32px;
+    margin: 2px 0;
+    
+    &.is-plain {
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      
+      &.el-button--primary {
+        color: #409eff;
+        border-color: #409eff;
+        background-color: #ecf5ff;
+        
+        &:hover {
+          background-color: #409eff;
+          color: white;
+        }
+      }
+      
+      &.el-button--warning {
+        color: #e6a23c;
+        border-color: #e6a23c;
+        background-color: #fdf6ec;
+        
+        &:hover {
+          background-color: #e6a23c;
+          color: white;
+        }
+      }
+      
+      &.el-button--danger {
+        color: #f56c6c;
+        border-color: #f56c6c;
+        background-color: #fef0f0;
+        
+        &:hover {
+          background-color: #f56c6c;
+          color: white;
+        }
+      }
+    }
+    
+    .el-icon {
+      margin-right: 4px;
+      font-size: 14px;
+    }
+  }
+}
+
+.list-pagination {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}

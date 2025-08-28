@@ -1,0 +1,501 @@
+﻿﻿// WelcomeCard 组件样式
+.modern-welcome-card {
+  margin-bottom: 24px; /* 减少底部间距 */
+  margin-top: -8px; /* 向上移动8px */
+}
+
+// WelcomeCard 组件的子组件
+.welcome-authenticated {
+  position: relative;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  overflow: hidden;
+  color: white;
+  min-height: 120px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  transform-style: preserve-3d; // 启用3D变换
+  perspective: 1000px; // 设置透视效果
+  transform: translateY(0) rotateX(1deg) rotateY(-1deg); // 默认状态下的轻微3D效果
+  
+  // 白天模式样式
+  html[data-theme="light"] & {
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2);
+    color: white;
+  }
+  
+  // 夜晚模式样式 - 宇宙星空风格
+  html[data-theme="dark"] & {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    box-shadow: 
+      0 4px 20px rgba(0, 0, 0, 0.4),
+      0 0 20px rgba(139, 92, 246, 0.1);
+    color: #f8fafc;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+  }
+  
+  // 悬停效果
+  &:hover {
+    transform: translateY(-8px) scale(1.01) rotateX(5deg) rotateY(-5deg);
+    
+    // 白天模式悬停效果
+    html[data-theme="light"] & {
+      box-shadow: 
+        0 20px 60px rgba(59, 130, 246, 0.3),
+        0 8px 24px rgba(59, 130, 246, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    
+    // 夜晚模式悬停效果 - 宇宙星空风格
+    html[data-theme="dark"] & {
+      box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 8px 24px rgba(139, 92, 246, 0.3),
+        0 0 30px rgba(139, 92, 246, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+    }
+  }
+}
+
+.welcome-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+.background-pattern {
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  transform: rotate(45deg);
+}
+
+.background-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  min-height: 120px;
+  
+  // 白天模式下的文字颜色调整
+  .main-layout.daytime & {
+    color: white;
+    
+    .welcome-title {
+      color: white !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    
+    .welcome-subtitle {
+      color: rgba(255, 255, 255, 0.9) !important;
+    }
+  }
+  
+  // 夜晚模式下的文字颜色调整
+  .main-layout.nighttime & {
+    color: white;
+    
+    .welcome-title {
+      color: white !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+    
+    .welcome-subtitle {
+      color: rgba(255, 255, 255, 0.9) !important;
+    }
+  }
+}
+
+.welcome-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  min-width: 0; /* 允许内容收缩 */
+  
+  // 确保在不同屏幕尺寸下都能正确显示
+  @media (max-width: 480px) {
+    gap: 16px;
+  }
+}
+
+.user-avatar {
+  position: relative;
+  flex-shrink: 0; /* 防止头像被压缩 */
+  
+  .el-avatar {
+    width: 64px !important;
+    height: 64px !important;
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 
+      0 4px 12px rgba(0, 0, 0, 0.2),
+      0 0 0 1px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    
+    // 确保头像图片正确显示
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    
+    // 默认头像样式
+    .el-avatar__inner {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 24px;
+      font-weight: 600;
+    }
+  }
+  
+  // 悬停效果
+  .welcome-authenticated:hover & .el-avatar {
+    transform: scale(1.05);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 
+      0 6px 16px rgba(0, 0, 0, 0.25),
+      0 0 0 2px rgba(255, 255, 255, 0.2);
+  }
+  
+  // 在线状态指示器
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 16px;
+    height: 16px;
+    background: #22c55e;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.user-details {
+  flex: 1;
+  min-width: 0; /* 允许文本截断 */
+  
+  .welcome-title {
+    margin: 0 0 6px 0;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    
+    // 确保长用户名能够正确显示
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  .welcome-subtitle {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    opacity: 0.9;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+  
+  // 用户角色/部门信息
+  .user-role {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.8;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 12px;
+    display: inline-block;
+    backdrop-filter: blur(4px);
+  }
+  
+  // 最后登录时间
+  .last-login {
+    margin: 4px 0 0 0;
+    font-size: 11px;
+    opacity: 0.7;
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.welcome-actions {
+  display: flex;
+  gap: 12px;
+  
+  .el-button {
+    border-radius: 8px;
+    font-weight: 500;
+    
+    &.el-button--primary {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: white;
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+    }
+    
+    &.el-button--default {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.3);
+      color: white;
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+    }
+  }
+}
+
+// 鏈櫥褰曠敤鎴锋牱寮?
+.welcome-guest {
+  position: relative;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  border-radius: 20px;
+  overflow: hidden;
+  color: white;
+  min-height: 120px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  transform-style: preserve-3d; // 启用3D变换
+  perspective: 1000px; // 设置透视效果
+  transform: translateY(0) rotateX(1deg) rotateY(-1deg); // 默认状态下的轻微3D效果
+  
+  // 白天模式样式
+  html[data-theme="light"] & {
+    background: linear-gradient(135deg, #ec4899 0%, #f59e0b 100%);
+    box-shadow: 0 4px 20px rgba(236, 72, 153, 0.2);
+    color: white;
+  }
+  
+  // 夜晚模式样式 - 宇宙星空风格
+  html[data-theme="dark"] & {
+    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+    box-shadow: 
+      0 4px 20px rgba(0, 0, 0, 0.4),
+      0 0 20px rgba(168, 85, 247, 0.1);
+    color: #f8fafc;
+    border: 1px solid rgba(168, 85, 247, 0.2);
+  }
+  
+  // 悬停效果
+  &:hover {
+    transform: translateY(-8px) scale(1.01) rotateX(5deg) rotateY(-5deg);
+    
+    // 白天模式悬停效果
+    html[data-theme="light"] & {
+      box-shadow: 
+        0 20px 60px rgba(236, 72, 153, 0.3),
+        0 8px 24px rgba(236, 72, 153, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    
+    // 夜晚模式悬停效果 - 宇宙星空风格
+    html[data-theme="dark"] & {
+      box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 8px 24px rgba(168, 85, 247, 0.3),
+        0 0 30px rgba(168, 85, 247, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+  }
+}
+
+.guest-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+.guest-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  transform-style: preserve-3d; // 保持3D效果
+  
+  // 悬停时内容的3D效果
+  .welcome-guest:hover & {
+    transform: translateZ(10px); // 内容向前突出
+  }
+}
+
+.guest-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.guest-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  flex-shrink: 0; /* 防止图标被压缩 */
+  
+  .el-icon {
+    font-size: 28px;
+    color: white;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  }
+  
+  // 悬停效果
+  .welcome-guest:hover & {
+    transform: scale(1.05);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 
+      0 6px 16px rgba(0, 0, 0, 0.25),
+      0 0 0 2px rgba(255, 255, 255, 0.2);
+  }
+}
+
+.guest-details {
+  flex: 1;
+  min-width: 0; /* 允许文本截断 */
+  
+  .guest-title {
+    margin: 0 0 6px 0;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  .guest-subtitle {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    opacity: 0.9;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+  
+  // 访客提示信息
+  .guest-hint {
+    margin: 4px 0 0 0;
+    font-size: 11px;
+    opacity: 0.7;
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 12px;
+    display: inline-block;
+    backdrop-filter: blur(4px);
+  }
+}
+
+.guest-actions {
+  display: flex;
+  gap: 12px;
+  
+  .el-button {
+    border-radius: 8px;
+    font-weight: 500;
+    
+    &.el-button--primary {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: white;
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+    }
+    
+    &.el-button--default {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.3);
+      color: white;
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+    }
+  }
+}
+
+// 鍝嶅簲寮忚璁?
+@media (max-width: 768px) {
+  .welcome-content,
+  .guest-content {
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+    text-align: center;
+  }
+  
+  .welcome-info,
+  .guest-info {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  
+  .user-details,
+  .guest-details {
+    .welcome-title,
+    .guest-title {
+      font-size: 20px;
+    }
+  }
+  
+  .welcome-actions,
+  .guest-actions {
+    width: 100%;
+    justify-content: center;
+    
+    .el-button {
+      flex: 1;
+      max-width: 120px;
+    }
+  }
+}
+

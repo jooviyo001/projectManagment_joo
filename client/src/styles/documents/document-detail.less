@@ -1,0 +1,452 @@
+﻿// 鏂囨。璇︽儏椤甸潰鏍峰紡
+.document-detail-page {
+  padding: 20px;
+  background-color: var(--el-bg-color-page);
+  min-height: calc(100vh - 60px);
+
+  // 鍔犺浇鐘舵€?
+  .loading-container {
+    padding: 40px;
+    background-color: var(--el-bg-color);
+    border-radius: 8px;
+    border: 1px solid var(--el-border-color-light);
+  }
+
+  // 閿欒鐘舵€?
+  .error-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+  }
+
+  // 鏂囨。鍐呭
+  .document-content {
+    // 鏂囨。澶撮儴
+    .document-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      padding: 20px;
+      background-color: var(--el-bg-color);
+      border-radius: 8px;
+      border: 1px solid var(--el-border-color-light);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+      .header-left {
+        flex: 1;
+        
+        .back-btn {
+          margin-bottom: 16px;
+          color: var(--el-color-primary);
+          
+          &:hover {
+            background-color: var(--el-color-primary-light-9);
+          }
+        }
+        
+        .document-info {
+          .document-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            
+            .file-icon {
+              font-size: 32px;
+              color: var(--el-color-primary);
+            }
+            
+            h1 {
+              margin: 0;
+              font-size: 24px;
+              font-weight: 600;
+              color: var(--el-text-color-primary);
+              word-break: break-word;
+            }
+          }
+          
+          .document-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            
+            .meta-item {
+              display: flex;
+              align-items: center;
+              gap: 4px;
+              font-size: 14px;
+              color: var(--el-text-color-regular);
+              
+              .el-icon {
+                font-size: 16px;
+              }
+            }
+          }
+        }
+      }
+      
+      .header-right {
+        .el-button-group {
+          .el-button {
+            padding: 10px 16px;
+            
+            &:hover {
+              transform: translateY(-1px);
+            }
+          }
+        }
+      }
+    }
+
+    // 鏂囨。棰勮鍖哄煙
+    .document-preview {
+      margin-bottom: 24px;
+      background-color: var(--el-bg-color);
+      border-radius: 8px;
+      border: 1px solid var(--el-border-color-light);
+      overflow: hidden;
+      
+      // 鍥剧墖棰勮
+      .image-preview {
+        padding: 20px;
+        text-align: center;
+        
+        .preview-image {
+          max-width: 100%;
+          max-height: 600px;
+          border-radius: 4px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+      }
+      
+      // PDF棰勮
+      .pdf-preview {
+        height: 800px;
+        
+        .pdf-iframe {
+          width: 100%;
+          height: 100%;
+          border: none;
+        }
+      }
+      
+      // 鏂囨湰棰勮
+      .text-preview {
+        padding: 20px;
+        
+        .text-content {
+          max-height: 600px;
+          overflow-y: auto;
+          
+          pre {
+            margin: 0;
+            padding: 16px;
+            background-color: var(--el-fill-color-lighter);
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+          }
+        }
+        
+        .loading-text {
+          text-align: center;
+          padding: 40px;
+          color: var(--el-text-color-regular);
+          
+          .el-icon {
+            font-size: 24px;
+            margin-right: 8px;
+          }
+        }
+      }
+      
+      // 瑙嗛棰勮
+      .video-preview {
+        padding: 20px;
+        text-align: center;
+        
+        .preview-video {
+          max-width: 100%;
+          max-height: 600px;
+          border-radius: 4px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+      }
+      
+      // 闊抽棰勮
+      .audio-preview {
+        padding: 40px;
+        text-align: center;
+        
+        .audio-container {
+          max-width: 500px;
+          margin: 0 auto;
+          
+          .audio-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            
+            .audio-icon {
+              font-size: 32px;
+              color: var(--el-color-primary);
+            }
+            
+            .audio-name {
+              font-size: 16px;
+              font-weight: 500;
+              color: var(--el-text-color-primary);
+            }
+          }
+          
+          .preview-audio {
+            width: 100%;
+            border-radius: 4px;
+          }
+        }
+      }
+      
+      // 鏃犻瑙堢姸鎬?
+      .no-preview {
+        padding: 60px 20px;
+        text-align: center;
+        
+        .no-preview-content {
+          max-width: 400px;
+          margin: 0 auto;
+          
+          .no-preview-icon {
+            font-size: 64px;
+            color: var(--el-text-color-placeholder);
+            margin-bottom: 20px;
+          }
+          
+          h3 {
+            margin: 0 0 12px 0;
+            font-size: 20px;
+            color: var(--el-text-color-primary);
+          }
+          
+          p {
+            margin: 0 0 24px 0;
+            font-size: 14px;
+            color: var(--el-text-color-regular);
+            line-height: 1.5;
+          }
+        }
+      }
+    }
+
+    // 鏂囨。灞炴€?
+    .document-properties {
+      .el-card {
+        border: 1px solid var(--el-border-color-light);
+        
+        :deep(.el-card__header) {
+          background-color: var(--el-fill-color-lighter);
+          font-weight: 600;
+        }
+        
+        :deep(.el-descriptions) {
+          .el-descriptions__label {
+            font-weight: 500;
+            color: var(--el-text-color-regular);
+          }
+          
+          .el-descriptions__content {
+            color: var(--el-text-color-primary);
+          }
+        }
+      }
+    }
+  }
+
+  // 瀵硅瘽妗嗘牱寮?
+  .move-dialog-content {
+    p {
+      margin: 0 0 16px 0;
+      font-size: 14px;
+      color: var(--el-text-color-regular);
+    }
+    
+    .el-tree {
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid var(--el-border-color-light);
+      border-radius: 4px;
+      padding: 8px;
+      
+      .folder-node {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        
+        .el-icon {
+          color: #f39c12;
+        }
+      }
+      
+      :deep(.el-tree-node__content) {
+        padding: 8px 4px;
+        border-radius: 4px;
+        
+        &:hover {
+          background-color: var(--el-fill-color-light);
+        }
+      }
+      
+      :deep(.el-tree-node.is-current > .el-tree-node__content) {
+        background-color: var(--el-color-primary-light-9);
+        color: var(--el-color-primary);
+      }
+    }
+  }
+}
+
+// 鍝嶅簲寮忚璁?
+@media (max-width: 768px) {
+  .document-detail-page {
+    padding: 16px;
+    
+    .document-content {
+      .document-header {
+        flex-direction: column;
+        gap: 20px;
+        
+        .header-left {
+          .document-info {
+            .document-title {
+              h1 {
+                font-size: 20px;
+              }
+            }
+            
+            .document-meta {
+              flex-direction: column;
+              gap: 8px;
+              align-items: flex-start;
+            }
+          }
+        }
+        
+        .header-right {
+          width: 100%;
+          
+          .el-button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            
+            .el-button {
+              flex: 1;
+              min-width: 0;
+            }
+          }
+        }
+      }
+      
+      .document-preview {
+        .pdf-preview {
+          height: 500px;
+        }
+        
+        .text-preview {
+          .text-content {
+            max-height: 400px;
+            
+            pre {
+              font-size: 12px;
+            }
+          }
+        }
+        
+        .video-preview {
+          .preview-video {
+            max-height: 300px;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .document-detail-page {
+    padding: 12px;
+    
+    .document-content {
+      .document-header {
+        padding: 16px;
+        
+        .header-left {
+          .document-info {
+            .document-title {
+              flex-direction: column;
+              align-items: flex-start;
+              gap: 8px;
+              
+              h1 {
+                font-size: 18px;
+              }
+            }
+          }
+        }
+        
+        .header-right {
+          .el-button-group {
+            .el-button {
+              padding: 8px 12px;
+              font-size: 12px;
+              
+              span {
+                display: none;
+              }
+            }
+          }
+        }
+      }
+      
+      .document-preview {
+        .pdf-preview {
+          height: 400px;
+        }
+        
+        .no-preview {
+          padding: 40px 16px;
+          
+          .no-preview-content {
+            .no-preview-icon {
+              font-size: 48px;
+            }
+            
+            h3 {
+              font-size: 18px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// 鎵撳嵃鏍峰紡
+@media print {
+  .document-detail-page {
+    .document-header {
+      .header-right {
+        display: none;
+      }
+    }
+    
+    .document-properties {
+      page-break-before: always;
+    }
+  }
+}

@@ -1,0 +1,154 @@
+﻿.position-filters {
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: var(--heading-color);
+    
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      
+      .el-button {
+        margin-left: 0;
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        // 鍒涘缓鑱屼綅鎸夐挳鐗规畩鏍峰紡
+        &.el-button--primary {
+          background: linear-gradient(135deg, #409EFF 0%, #66B3FF 100%);
+          border: none;
+          
+          &:hover {
+            background: linear-gradient(135deg, #337ECC 0%, #5AA3E6 100%);
+          }
+        }
+      }
+    }
+  }
+  
+  .el-form {
+    .el-form-item {
+      margin-bottom: 16px;
+      
+      .el-form-item__label {
+        font-weight: 500;
+        color: #606266;
+      }
+    }
+    
+    .el-input {
+      .el-input__inner {
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        
+        &:focus {
+          border-color: #409EFF;
+          box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
+        }
+      }
+    }
+    
+    .el-select {
+      .el-input__inner {
+        border-radius: 6px;
+      }
+    }
+  }
+  
+  .option-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    .el-icon {
+      font-size: 16px;
+      color: #909399;
+    }
+  }
+  
+  // 绛涢€夋潯浠跺悗鐨勬搷浣滄寜閽牱寮?
+  .filter-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    
+    .el-button {
+      margin-left: 0;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      border: 1px solid #DCDFE6;
+      background-color: #ffffff;
+      color: #606266;
+      
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        border-color: #409EFF;
+        color: #409EFF;
+        background-color: #f0f9ff;
+      }
+      
+      .el-icon {
+        margin-right: 6px;
+      }
+    }
+  }
+}
+
+// 鍝嶅簲寮忚璁?
+@media (max-width: 768px) {
+  .position-filters {
+    .card-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      
+      .header-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+    
+    .filter-actions {
+      flex-direction: column;
+      width: 100%;
+      
+      .el-button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .position-filters {
+    .card-header {
+      text-align: center;
+      
+      .header-actions {
+        .el-button {
+          flex: 1;
+          min-width: 0;
+        }
+      }
+    }
+  }
+}

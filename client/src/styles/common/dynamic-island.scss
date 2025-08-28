@@ -1,0 +1,154 @@
+﻿/* 鐏靛姩宀涙牱寮?*/
+.dynamic-island {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  
+  &.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  &:not(.visible) {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+    pointer-events: none;
+  }
+  
+  .island-content {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 8px 16px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    .island-compact {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 50px;
+      height: 34px;
+      
+      .island-indicator {
+        width: 8px;
+        height: 8px;
+        background: #ffffff;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+    }
+    
+    .island-expanded {
+      min-width: 120px;
+      
+      .quick-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        
+        .el-button {
+          background: rgba(255, 255, 255, 0.1);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          color: white;
+          
+          &:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+          }
+        }
+      }
+    }
+  }
+  
+  &.expanded .island-content {
+    padding: 12px 20px;
+    border-radius: 30px;
+  }
+  
+  &:hover .island-content {
+    background: rgba(0, 0, 0, 0.9);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+}
+
+/* 鍝嶅簲寮忚璁?*/
+@media (max-width: 768px) {
+  .dynamic-island {
+    bottom: 15px;
+    
+    .island-content {
+      padding: 6px 12px;
+      
+      .island-compact {
+        min-width: 40px;
+        height: 28px;
+        
+        .island-indicator {
+          width: 6px;
+          height: 6px;
+        }
+      }
+      
+      .island-expanded {
+        min-width: 100px;
+        
+        .quick-actions {
+          gap: 6px;
+          
+          .el-button {
+            width: 28px;
+            height: 28px;
+            font-size: 12px;
+          }
+        }
+      }
+    }
+    
+    &.expanded .island-content {
+      padding: 8px 16px;
+      border-radius: 25px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .dynamic-island {
+    bottom: 10px;
+    
+    .island-content {
+      padding: 4px 8px;
+      
+      .island-compact {
+        min-width: 35px;
+        height: 24px;
+      }
+      
+      .island-expanded {
+        min-width: 80px;
+        
+        .quick-actions .el-button {
+          width: 24px;
+          height: 24px;
+          font-size: 10px;
+        }
+      }
+    }
+  }
+}

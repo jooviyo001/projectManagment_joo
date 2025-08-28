@@ -1,0 +1,61 @@
+/* Typography for headings (Light/Dark) - WCAG AA compliant */
+/* All headings use --heading-color controlled by html[data-theme] */
+
+:root {
+  /* Fallback if theme attr missing */
+  --heading-color: #222222;
+}
+
+/* Native headings */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading-color);
+  line-height: 1.25;
+  margin: 0 0 0.5em;
+  font-weight: 700;
+}
+
+/* Suggested sizes (adjust if needed) */
+h1 { font-size: 2rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; font-weight: 600; }
+h5 { font-size: 1.125rem; font-weight: 600; }
+h6 { font-size: 1rem; font-weight: 600; }
+
+/* Common title classes */
+.page-title,
+.section-title,
+.card-title,
+.dialog-title {
+  color: var(--heading-color);
+}
+
+/* App Header branding/title */
+.app-header .brand .title,
+.app-header .page-title {
+  color: var(--heading-color);
+}
+
+/* Element Plus card/dialog/drawer titles */
+.el-card__header {
+  color: var(--heading-color);
+}
+
+.el-dialog__header .el-dialog__title {
+  color: var(--heading-color);
+}
+
+.el-drawer__header,
+.el-drawer__header span,
+.el-drawer__title {
+  color: var(--heading-color);
+}
+
+/* Breadcrumb last item often acts as a page title */
+.el-breadcrumb__item:last-child .el-breadcrumb__inner {
+  color: var(--heading-color);
+}
+
+/* Ensure contrast for disabled/secondary headings only if explicitly styled elsewhere.
+   By default, keep heading strong contrast via --heading-color.
+*/

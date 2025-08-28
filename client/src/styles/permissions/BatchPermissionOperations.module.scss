@@ -1,0 +1,146 @@
+﻿.batch-permission-operations {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.batch-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e4e7ed;
+  transition: all 0.3s ease;
+
+  &.active {
+    background: #e8f4fd;
+    border-bottom-color: #409eff;
+  }
+}
+
+.selection-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.selection-count {
+  font-size: 14px;
+  color: #409eff;
+  font-weight: 500;
+}
+
+.batch-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .el-button {
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    &.is-loading {
+      pointer-events: none;
+      opacity: 0.7;
+    }
+  }
+}
+
+.permission-list {
+  padding: 0;
+
+  :global(.el-table__row) {
+    &.current-row {
+      background-color: #f0f9ff;
+    }
+
+    &:hover {
+      background-color: #f5f7fa;
+    }
+  }
+}
+
+.permission-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.permission-icon {
+  font-size: 16px;
+  color: #409eff;
+}
+
+.system-tag {
+  margin-left: 8px;
+}
+
+.permission-code {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  background: #f5f7fa;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #606266;
+}
+
+.pagination-wrapper {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid #e4e7ed;
+}
+
+/* 瀵硅瘽妗嗘牱寮?*/
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* 鍝嶅簲寮忚璁?*/
+@media (max-width: 1200px) {
+  .batch-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  
+  .batch-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .batch-toolbar {
+    padding: 12px 16px;
+  }
+  
+  .batch-actions {
+    .el-button-group {
+      flex-direction: column;
+
+      .el-button {
+        margin: 0;
+        border-radius: 4px;
+        margin-bottom: 4px;
+      }
+    }
+  }
+  
+  .permission-list {
+    :global(.el-table) {
+      font-size: 12px;
+
+      .el-table__cell {
+        padding: 8px 4px;
+      }
+    }
+  }
+}

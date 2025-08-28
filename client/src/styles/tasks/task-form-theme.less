@@ -1,0 +1,146 @@
+// 任务表单主题样式 - 仅用于新建任务和编辑任务页面
+// 这个文件专门用于调整任务表单的文案字体颜色配色
+
+.task-dialog {
+  // 对话框标题样式
+  :deep(.el-dialog__title) {
+    color: #333333;
+    font-weight: 600;
+  }
+
+  // 表单内容区域
+  .create-task-form {
+    // 表单部分标题区域
+    .form-section {
+      .section-header {
+        // 修改渐变背景为更柔和的颜色
+        background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+        
+        .section-title {
+          h3 {
+            color: #ffffff;
+            font-weight: 600;
+          }
+          
+          p {
+            color: rgba(255, 255, 255, 0.9);
+          }
+        }
+      }
+      
+      // 表单内容区域
+      .form-content {
+        .form-item {
+          // 表单标签文字颜色
+          .form-label {
+            color: #2c3e50;
+            
+            .el-icon {
+              color: #4b6cb7;
+            }
+            
+            .required {
+              color: #e74c3c;
+            }
+          }
+          
+          // 输入框文字颜色
+          :deep(.el-input),
+          :deep(.el-select),
+          :deep(.el-date-picker),
+          :deep(.el-input-number),
+          :deep(.el-cascader) {
+            .el-input__inner,
+            .el-select__input {
+              color: #2c3e50;
+              
+              &::placeholder {
+                color: #95a5a6;
+              }
+            }
+          }
+          
+          // 文本域文字颜色
+          :deep(.el-textarea) {
+            .el-textarea__inner {
+              color: #2c3e50;
+              
+              &::placeholder {
+                color: #95a5a6;
+              }
+            }
+          }
+        }
+        
+        // 时间提示文字颜色
+        .time-tips {
+          border-left-color: #4b6cb7;
+          
+          .time-tip {
+            color: #7f8c8d;
+            
+            .el-icon {
+              color: #4b6cb7;
+            }
+          }
+        }
+      }
+    }
+    
+    // 表单操作按钮
+    .form-actions {
+      .el-button {
+        &:not(.el-button--primary) {
+          color: #7f8c8d;
+          
+          &:hover {
+            color: #2c3e50;
+          }
+        }
+        
+        &.el-button--primary {
+          background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+        }
+      }
+    }
+  }
+}
+
+// 下拉选项样式
+:deep(.el-select-dropdown) {
+  .project-option,
+  .user-option,
+  .status-option,
+  .priority-option,
+  .category-option {
+    .el-icon {
+      color: #4b6cb7;
+    }
+  }
+  
+  .user-option {
+    .user-name {
+      color: #2c3e50;
+    }
+    
+    .user-info {
+      color: #7f8c8d;
+    }
+  }
+  
+  .status-option,
+  .priority-option {
+    .status-content,
+    .priority-content {
+      .status-name,
+      .priority-name {
+        color: #2c3e50;
+      }
+      
+      .status-desc,
+      .priority-desc {
+        color: #7f8c8d;
+      }
+    }
+  }
+}

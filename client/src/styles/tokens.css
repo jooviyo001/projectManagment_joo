@@ -1,0 +1,218 @@
+/* Theme Tokens and Global Styles
+   - Futuristic Neon Fluent
+   - WCAG AA contrast oriented
+   - Variables for color, sizing, motion
+*/
+
+/* Base fallback (light as default) */
+:root {
+  /* Color Tokens (defaults) */
+  --bg: #ffffff;
+  --bg-topbar: #f7faff;
+  --bg-sidebar: #f2f6fc;
+  --bg-card: #ffffff;
+
+  --text-1: #0b1221;
+  --text-2: #3b4758;
+  --heading-color: #222222;
+
+  --primary: #005fcc;
+  --accent: #7b61ff;
+  --border: #e6edf4;
+  --hover: #e8f3ff;
+  --link: #0b63ce;
+  --on-accent: #ffffff;
+
+  --success: #12b76a;
+  --warning: #f79009;
+  --danger: #e5484d;
+
+  /* Sizing Tokens */
+  --nav-h: 64px;
+  --nav-h-mobile: 56px;
+  --aside-w: 200px;
+  --aside-w-collapsed: 64px;
+  --radius: 12px;
+  --gap: 24px;
+
+  /* Motion Tokens */
+  --dur-fast: 160ms;
+  --dur: 240ms;
+  --dur-slow: 320ms;
+  --easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Effects */
+  --shadow-elev: 0 6px 24px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --neon-gradient: linear-gradient(180deg, var(--primary) 0%, var(--accent) 100%);
+
+  color-scheme: light;
+}
+
+/* Light Theme (explicit) */
+html[data-theme="light"] {
+  --bg: #b1bbad;
+  --bg-topbar: #f7faff;
+  --bg-sidebar: #f2f6fc;
+  --bg-card: #ffffff;
+
+  --text-1: #0b1221; /* ~12:1 on white */
+  --text-2: #3b4758; /* ~8:1 on white */
+  --heading-color: #222222; /* Headings on light backgrounds */
+
+  --primary: #005fcc;
+  --accent: #7b61ff;
+  --border: #e6edf4;
+  --hover: #e8f3ff;
+  --link: #0b63ce;
+  --on-accent: #ffffff;
+
+  --success: #12b76a;
+  --warning: #f79009;
+  --danger: #e5484d;
+
+  /* Element Plus primary color mapping (Light) */
+  --el-color-primary: var(--primary);
+  --el-color-primary-dark-2: color-mix(in srgb, var(--primary) 80%, black);
+  --el-color-primary-light-3: color-mix(in srgb, var(--primary) 70%, white);
+  --el-color-primary-light-5: color-mix(in srgb, var(--primary) 50%, white);
+  --el-color-primary-light-7: color-mix(in srgb, var(--primary) 30%, white);
+  --el-color-primary-light-8: color-mix(in srgb, var(--primary) 20%, white);
+  --el-color-primary-light-9: color-mix(in srgb, var(--primary) 10%, white);
+
+  color-scheme: light;
+}
+
+/* Dark Theme - 宇宙星空风格 */
+html[data-theme="dark"] {
+  --bg: #1a1f35;
+  --bg-topbar: #1e243b;
+  --bg-sidebar: #141828; /* 加深侧边栏背景色 */
+  --bg-card: #1f2937;
+
+  --text-1: #f5f7fa; /* ~13:1 on dark bg */
+  --text-2: #d8e5f8; /* 提高亮度，增强在深色背景下的可见度 */
+  --heading-color: var(--text-1); /* Headings follow primary text color on dark */
+  --number-color: #000000; /* ~13:1 on dark bg */
+
+  --primary: #22d3ee;
+  --accent: #a78bfa;
+  --border: #1f2a44;
+  --hover: #0e223a;
+  --link: #7cc4ff;
+  --on-accent: #ffffff;
+
+  --success: #12b76a;
+  --warning: #f79009;
+  --danger: #e5484d;
+
+  /* Element Plus primary color mapping (Dark) */
+  --el-color-primary: var(--primary);
+  --el-color-primary-dark-2: color-mix(in srgb, var(--primary) 80%, black);
+  --el-color-primary-light-3: color-mix(in srgb, var(--primary) 70%, white);
+  --el-color-primary-light-5: color-mix(in srgb, var(--primary) 50%, white);
+  --el-color-primary-light-7: color-mix(in srgb, var(--primary) 30%, white);
+  --el-color-primary-light-8: color-mix(in srgb, var(--primary) 20%, white);
+  --el-color-primary-light-9: color-mix(in srgb, var(--primary) 10%, white);
+
+  color-scheme: dark;
+}
+
+/* Responsive var tweaks */
+@media (max-width: 767.98px) {
+  :root {
+    --nav-h: var(--nav-h-mobile);
+    --gap: 20px;
+  }
+}
+
+/* Global base using tokens */
+html, body, #app {
+  background-color: var(--bg);
+  color: var(--text-1);
+  min-height: 100%;
+}
+
+/* Smooth theme transitions on key containers/components */
+html, body, #app,
+.app-shell, .app-header, .app-sidebar, .app-content,
+.el-menu, .el-input, .el-button, .el-card, .el-dropdown,
+.el-avatar, .el-badge, .el-dialog, .el-drawer {
+  transition:
+    background-color var(--dur) var(--easing),
+    color var(--dur) var(--easing),
+    border-color var(--dur) var(--easing),
+    box-shadow var(--dur) var(--easing),
+    fill var(--dur) var(--easing),
+    stroke var(--dur) var(--easing),
+    filter var(--dur) var(--easing);
+}
+
+/* Links and text */
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Cards / Surfaces */
+.card, .surface, .elevated {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-elev);
+}
+
+/* Focus visibility (WCAG) */
+:where(a, button, [role="button"], input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: calc(var(--radius) / 2);
+}
+
+/* Placeholders maintain contrast (ensure >=4.5:1, avoid opacity reduction) */
+::placeholder {
+  color: var(--text-2);
+  opacity: 1;
+}
+
+/* Hover surface for list/menu records */
+.hover-surface {
+  background-color: transparent;
+  transition: background-color var(--dur) var(--easing), box-shadow var(--dur) var(--easing), transform var(--dur-fast) var(--easing);
+}
+.hover-surface:hover {
+  background-color: var(--hover);
+  transform: translateY(-1px);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Utility sizes */
+:root {
+  --divider-thin: 1px;
+  --indicator-w: 3px;
+}
+
+/* Scrollbar (optional, respects color-scheme) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}

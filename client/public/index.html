@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- 响应式视口配置 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <!-- 移动端优化 -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="format-detection" content="email=no">
+    <meta name="format-detection" content="address=no">
+    <!-- iOS Safari 优化 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="项目管理系统">
+    <!-- Android Chrome 优化 -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#409EFF">
+    <!-- Microsoft 优化 -->
+    <meta name="msapplication-TileColor" content="#409EFF">
+    <meta name="msapplication-tap-highlight" content="no">
+    <!-- 防止缩放 -->
+    <meta name="HandheldFriendly" content="true">
+    <meta name="MobileOptimized" content="320">
+    <!-- DNS 预解析 -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+    <!-- 图标 -->
+    <link rel="icon" href="<%= BASE_URL %>favicon.ico">
+    <link rel="apple-touch-icon" href="<%= BASE_URL %>favicon.ico">
+    <title><%= htmlWebpackPlugin.options.title %></title>
+
+    <!-- 抑制 ResizeObserver 错误 - 终极版本 -->
+    <script>
+      // 在页面加载之前就抑制 ResizeObserver 错误
+      (function() {
+        // 保存原始方法
+        const originalError = console.error;
+        const originalWarn = console.warn;
+
+        // 重写 console.error
+        console.error = function(...args) {
+          if (args[0] && typeof args[0] === 'string') {
+            const message = args[0];
+            if (message.includes('ResizeObserver loop completed with undelivered notifications') ||
+                message.includes('ResizeObserver loop limit exceeded')) {
+              return;
+            }
+          }
+          originalError.apply(console, args);
+        };
+
+        // 重写 console.warn
+        console.warn = function(...args) {
+          if (args[0] && typeof args[0] === 'string') {
+            const message = args[0];
+            if (message.includes('ResizeObserver loop completed with undelivered notifications') ||
+                message.includes('ResizeObserver loop limit exceeded')) {
+              return;
+            }
+          }
+          originalWarn.apply(console, args);
+        };
+
+        // 抑制全局错误事件
+        window.addEventListener('error', function(e) {
+          if (e.message && (
+              e.message.includes('ResizeObserver loop completed with undelivered notifications') ||
+              e.message.includes('ResizeObserver loop limit exceeded')
+            )) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            return false;
+          }
+        }, true);
+
+        // 抑制未处理的 Promise 错误
+        window.addEventListener('unhandledrejection', function(e) {
+          if (e.reason && e.reason.message && (
+              e.reason.message.includes('ResizeObserver') ||
+              e.reason.message.includes('ResizeObserver loop completed with undelivered notifications')
+            )) {
+            e.preventDefault();
+            return false;
+          }
+        });
+
+        // 修补 ResizeObserver
+        if (typeof ResizeObserver !== 'undefined') {
+          const OriginalResizeObserver = ResizeObserver;
+          window.ResizeObserver = class extends OriginalResizeObserver {
+            constructor(callback) {
+              const wrappedCallback = (entries, observer) => {
+                try {
+                  callback(entries, observer);
+                } catch (error) {
+                  if (!error.message || !error.message.includes('ResizeObserver loop completed with undelivered notifications')) {
+                    throw error;
+                  }
+                }
+              };
+              super(wrappedCallback);
+            }
+          };
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+    </noscript>
+    <div id="app"></div>
+    <!-- built files will be auto injected -->
+  </body>
+</html>

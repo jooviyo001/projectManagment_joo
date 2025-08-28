@@ -1,0 +1,315 @@
+﻿// 鑱屼綅绠＄悊缁勪欢閫氱敤鏍峰紡
+// 缁熶竴绠＄悊鎵€鏈夎亴浣嶇浉鍏崇粍浠剁殑鏍峰紡锛岄伩鍏嶅唴宓屾牱寮?
+
+// 璁捐绯荤粺鍙橀噺
+:root {
+  --primary-color: #667eea;
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --success-color: #67c23a;
+  --warning-color: #e6a23c;
+  --danger-color: #f56c6c;
+  --info-color: #909399;
+  --bg-color: #ffffff;
+  --border-color: #e4e7ed;
+  --text-primary: #303133;
+  --text-regular: #606266;
+  --text-secondary: #909399;
+  --border-radius: 12px;
+  --shadow-light: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 20px 0 rgba(0, 0, 0, 0.15);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// 閫氱敤琛ㄦ牸鏍峰紡
+.position-table {
+  width: 100%;
+  
+  // 琛ㄥご鏍峰紡
+  .table-header-cell {
+    background: #f5f7fa;
+    color: #606266;
+    font-weight: 600;
+    text-align: center;
+  }
+  
+  // 琛ㄦ牸琛屾牱寮?
+  .el-table__row {
+    transition: var(--transition);
+    
+    &:hover {
+      background-color: #f8f9ff;
+    }
+  }
+  
+  // 琛ㄦ牸鍗曞厓鏍兼牱寮?
+  .el-table__cell {
+    padding: 12px 8px;
+    border-bottom: 1px solid #ebeef5;
+  }
+}
+
+// 缂栫爜棰勮鏍峰紡
+.preview-code {
+  color: var(--primary-color);
+  font-weight: 500;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  background: rgba(102, 126, 234, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 8px;
+  font-size: 12px;
+  display: inline-block;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// 閫氱敤閫夋嫨鍣ㄦ牱寮?
+.position-select {
+  width: 100%;
+  
+  .el-select__wrapper {
+    border-radius: 8px;
+    transition: var(--transition);
+    
+    &:hover {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+    }
+    
+    &.is-focused {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+    }
+  }
+  
+  // 閫夐」鏍峰紡
+  .option-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    .el-icon {
+      color: var(--primary-color);
+      font-size: 14px;
+    }
+  }
+}
+
+// 閫氱敤杈撳叆妗嗘牱寮?
+.position-input {
+  width: 100%;
+  
+  .el-input__wrapper {
+    border-radius: 8px;
+    transition: var(--transition);
+    
+    &:hover {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+    }
+    
+    &.is-focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+    }
+  }
+  
+  .el-input__prefix,
+  .el-input__suffix {
+    color: var(--primary-color);
+  }
+}
+
+// 閫氱敤鏂囨湰鍩熸牱寮?
+.position-textarea {
+  width: 100%;
+  
+  .el-textarea__inner {
+    border-radius: 8px;
+    transition: var(--transition);
+    min-height: 80px;
+    
+    &:hover {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+    }
+    
+    &:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+    }
+  }
+}
+
+// 閫氱敤鎸夐挳鏍峰紡
+.position-button {
+  border-radius: 8px;
+  transition: var(--transition);
+  font-weight: 500;
+  
+  &.primary {
+    background: var(--primary-gradient);
+    border: none;
+    color: white;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+  
+  &.secondary {
+    background: white;
+    border: 1px solid var(--border-color);
+    color: var(--text-regular);
+    
+    &:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+      background: #f8f9ff;
+    }
+  }
+}
+
+// 閫氱敤鍗＄墖鏍峰紡
+.position-card {
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-light);
+  transition: var(--transition);
+  
+  &:hover {
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-2px);
+  }
+}
+
+// 閫氱敤琛ㄥ崟椤规牱寮?
+.position-form-item {
+  margin-bottom: 20px;
+  
+  .form-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    
+    &.required::after {
+      content: '*';
+      color: var(--danger-color);
+      margin-left: 4px;
+    }
+    
+    .el-icon {
+      color: var(--primary-color);
+      font-size: 16px;
+    }
+  }
+  
+  .form-item-tip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    margin-top: 6px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: var(--transition);
+    
+    .el-icon {
+      font-size: 14px;
+    }
+    
+    &.error {
+      background: #fef0f0;
+      color: var(--danger-color);
+      border: 1px solid #fbc4c4;
+      
+      .el-icon {
+        color: var(--danger-color);
+      }
+    }
+    
+    &.success {
+      background: #f0f9ff;
+      color: var(--success-color);
+      border: 1px solid #b3e19d;
+      
+      .el-icon {
+        color: var(--success-color);
+      }
+    }
+    
+    &.warning {
+      background: #fdf6ec;
+      color: var(--warning-color);
+      border: 1px solid #f5dab1;
+      
+      .el-icon {
+        color: var(--warning-color);
+      }
+    }
+    
+    &.info {
+      background: #f4f4f5;
+      color: var(--info-color);
+      border: 1px solid #d3d4d6;
+      
+      .el-icon {
+        color: var(--info-color);
+      }
+    }
+  }
+}
+
+// 鍝嶅簲寮忚璁?
+@media (max-width: 768px) {
+  .position-table {
+    font-size: 14px;
+    
+    .el-table__cell {
+      padding: 8px 4px;
+    }
+  }
+  
+  .position-form-item {
+    margin-bottom: 16px;
+    
+    .form-label {
+      font-size: 13px;
+    }
+  }
+  
+  .position-button {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .position-card {
+    margin: 8px;
+    border-radius: 8px;
+  }
+  
+  .position-form-item {
+    margin-bottom: 12px;
+  }
+}

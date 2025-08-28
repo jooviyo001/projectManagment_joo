@@ -1,0 +1,783 @@
+﻿/**
+ * 鐜颁唬鍖栫己闄风鐞嗛〉闈㈡牱寮?
+ * 鍙傝€冧换鍔＄鐞嗛〉闈㈢殑浼樼璁捐
+ */
+
+/* ===== 鐜颁唬鍖栨牱寮忓彉閲?===== */
+:root {
+  --defect-primary: var(--el-color-primary);
+  --defect-primary-light: #818cf8;
+  --defect-primary-dark: #3730a3;
+  --defect-success: var(--el-color-success);
+  --defect-warning: var(--el-color-warning);
+  --defect-danger: var(--danger);
+  --defect-info: var(--text-2);
+  
+  --defect-bg-primary: var(--bg-card);
+  --defect-bg-secondary: var(--bg-card);
+  --defect-bg-tertiary: var(--hover);
+  
+  --defect-border: var(--border);
+  --defect-border-light: var(--border);
+  
+  --defect-text-primary: var(--text-1);
+  --defect-text-secondary: var(--text-2);
+  --defect-text-tertiary: var(--text-2);
+  
+  --defect-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --defect-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --defect-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --defect-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  
+  --defect-radius-sm: 4px;
+  --defect-radius: 8px;
+  --defect-radius-md: 12px;
+  --defect-radius-lg: 16px;
+  
+  --defect-spacing-xs: 4px;
+  --defect-spacing-sm: 8px;
+  --defect-spacing: 12px;
+  --defect-spacing-md: 16px;
+  --defect-spacing-lg: 20px;
+  --defect-spacing-xl: 24px;
+  --defect-spacing-2xl: 32px;
+}
+
+/* ===== 涓诲鍣ㄦ牱寮?===== */
+.defect-management {
+  min-height: 100vh;
+  background: transparent; /* 閫忔槑鑳屾櫙锛屾樉绀虹郴缁熻儗鏅浘鐗?*/
+  
+  /* 椤甸潰澶撮儴鏍峰紡 */
+  .page-header {
+    background: transparent; /* 閫忔槑鑳屾櫙 */
+    border-bottom: 1px solid var(--defect-border);
+    padding: var(--defect-spacing-xl) var(--defect-spacing-2xl);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--defect-shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 1004;
+    
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: var(--defect-spacing-md);
+      
+      .back-button {
+        color: var(--defect-text-secondary);
+        font-size: 14px;
+        padding: var(--defect-spacing-sm) var(--defect-spacing);
+        border-radius: var(--defect-radius);
+        transition: all 0.2s ease;
+        
+        &:hover {
+          background: var(--defect-bg-tertiary);
+          color: var(--defect-primary);
+        }
+      }
+      
+      .page-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--heading-color);
+        margin: 0;
+      }
+    }
+    
+    .header-right {
+      .el-button {
+        height: 40px;
+        padding: 0 var(--defect-spacing-lg);
+        font-weight: 600;
+        border-radius: var(--defect-radius);
+        box-shadow: var(--defect-shadow-sm);
+        transition: all 0.2s ease;
+        
+        &:hover {
+          transform: translateY(-1px);
+          box-shadow: var(--defect-shadow);
+        }
+      }
+    }
+  }
+  
+  /* 椤甸潰鍐呭鍖哄煙 */
+  .page-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--defect-spacing-2xl);
+    /* 纭繚鍐呭涓嶈sticky澶撮儴閬尅 */
+    margin-top: 0;
+    position: relative;
+    
+    /* 琛ㄥ崟瀹瑰櫒鏍峰紡 */
+    .defect-form-container {
+      background: var(--defect-bg-primary);
+      border-radius: var(--defect-radius-lg);
+      box-shadow: var(--defect-shadow);
+      border: 1px solid var(--defect-border-light);
+      overflow: hidden;
+      
+      .defect-form {
+        padding: var(--defect-spacing-2xl);
+        
+        /* 琛ㄥ崟鍒嗙粍鏍峰紡 */
+        .form-section {
+          margin-bottom: var(--defect-spacing-2xl);
+          
+          &:last-child {
+            margin-bottom: 0;
+          }
+          
+          .section-header {
+            margin-bottom: var(--defect-spacing-xl);
+            padding-bottom: var(--defect-spacing);
+            border-bottom: 2px solid var(--defect-border-light);
+            
+              .section-title {
+                font-size: 18px;
+                font-weight: 600;
+                color: var(--heading-color);
+                margin: 0;
+                display: flex;
+                align-items: center;
+                gap: var(--defect-spacing-sm);
+                
+                .el-icon {
+                  color: var(--defect-primary);
+                  font-size: 20px;
+                }
+              }
+          }
+          
+          /* 琛ㄥ崟椤规牱寮?*/
+          :deep(.el-form-item) {
+            margin-bottom: var(--defect-spacing-xl);
+            
+            .el-form-item__label {
+              font-weight: 600;
+              color: var(--defect-text-primary);
+              font-size: 14px;
+            }
+            
+            .el-input,
+            .el-select,
+            .el-date-picker {
+              .el-input__wrapper {
+                border-radius: var(--defect-radius);
+                box-shadow: var(--defect-shadow-sm);
+                border: 1px solid var(--defect-border);
+                transition: all 0.2s ease;
+                
+                &:hover {
+                  border-color: var(--defect-primary-light);
+                }
+                
+                &.is-focus {
+                  border-color: var(--defect-primary);
+                  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+                }
+              }
+            }
+            
+            .el-textarea {
+              .el-textarea__inner {
+                border-radius: var(--defect-radius);
+                border: 1px solid var(--defect-border);
+                box-shadow: var(--defect-shadow-sm);
+                transition: all 0.2s ease;
+                
+                &:hover {
+                  border-color: var(--defect-primary-light);
+                }
+                
+                &:focus {
+                  border-color: var(--defect-primary);
+                  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+                }
+              }
+            }
+          }
+        }
+        
+        /* 閫夐」鏍峰紡 */
+        .option-item {
+          display: flex;
+          align-items: center;
+          gap: var(--defect-spacing-sm);
+          
+          .el-icon {
+            color: var(--defect-text-secondary);
+          }
+          
+          .el-avatar {
+            flex-shrink: 0;
+          }
+        }
+        
+        .status-option,
+        .priority-option,
+        .severity-option {
+          display: flex;
+          align-items: center;
+          gap: var(--defect-spacing-sm);
+          
+          .el-icon {
+            font-size: 16px;
+          }
+        }
+        
+        /* 浼樺厛绾ч€夐」棰滆壊 */
+        .priority-option {
+          &.priority-lowest .el-icon {
+            color: var(--defect-info);
+          }
+          
+          &.priority-low .el-icon {
+            color: #52c41a;
+          }
+          
+          &.priority-medium .el-icon {
+            color: var(--defect-warning);
+          }
+          
+          &.priority-high .el-icon {
+            color: var(--defect-danger);
+          }
+          
+          &.priority-critical .el-icon {
+            color: var(--defect-danger);
+          }
+        }
+        
+        /* 涓ラ噸绋嬪害閫夐」棰滆壊 */
+        .severity-option {
+          &.severity-minor .el-icon {
+            color: var(--defect-info);
+          }
+          
+          &.severity-major .el-icon {
+            color: var(--defect-warning);
+          }
+          
+          &.severity-critical .el-icon {
+            color: var(--defect-danger);
+          }
+          
+          &.severity-blocker .el-icon {
+            color: var(--defect-danger);
+          }
+        }
+        
+        /* 鎿嶄綔鎸夐挳鏍峰紡 */
+        .form-actions {
+          margin-top: var(--defect-spacing-2xl);
+          padding-top: var(--defect-spacing-xl);
+          border-top: 1px solid var(--defect-border-light);
+          display: flex;
+          justify-content: flex-end;
+          gap: var(--defect-spacing);
+          
+          .el-button {
+            height: 44px;
+            padding: 0 var(--defect-spacing-xl);
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: var(--defect-radius);
+            box-shadow: var(--defect-shadow-sm);
+            transition: all 0.2s ease;
+            
+            &:hover {
+              transform: translateY(-1px);
+              box-shadow: var(--defect-shadow);
+            }
+            
+            &.el-button--primary {
+              background: linear-gradient(135deg, var(--defect-primary) 0%, var(--defect-primary-light) 100%);
+              border: none;
+              
+              &:hover {
+                background: linear-gradient(135deg, var(--defect-primary-dark) 0%, var(--defect-primary) 100%);
+              }
+            }
+          }
+        }
+      }
+    }
+    
+    /* 璇︽儏瀹瑰櫒鏍峰紡 */
+    .defect-detail-container {
+      .defect-detail {
+        background: var(--defect-bg-primary);
+        border-radius: var(--defect-radius-lg);
+        box-shadow: var(--defect-shadow);
+        border: 1px solid var(--defect-border-light);
+        overflow: hidden;
+        
+        .detail-section {
+          padding: var(--defect-spacing-2xl);
+          border-bottom: 1px solid var(--defect-border-light);
+          
+          &:last-child {
+            border-bottom: none;
+          }
+          
+          .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--defect-spacing-xl);
+            padding-bottom: var(--defect-spacing);
+            border-bottom: 2px solid var(--defect-border-light);
+            
+              .section-title {
+                font-size: 18px;
+                font-weight: 600;
+                color: var(--heading-color);
+                margin: 0;
+                display: flex;
+                align-items: center;
+                gap: var(--defect-spacing-sm);
+                
+                .el-icon {
+                  color: var(--defect-primary);
+                  font-size: 20px;
+                }
+              }
+            
+            .status-badges {
+              display: flex;
+              gap: var(--defect-spacing);
+              
+              .el-tag {
+                height: 32px;
+                padding: 0 var(--defect-spacing);
+                font-weight: 600;
+                border-radius: var(--defect-radius);
+                display: flex;
+                align-items: center;
+                gap: var(--defect-spacing-xs);
+                
+                &.status-tag {
+                  font-size: 14px;
+                }
+                
+                /* 浼樺厛绾ф爣绛炬牱寮?*/
+                &.priority-lowest {
+                  background: rgba(107, 114, 128, 0.1);
+                  color: var(--defect-info);
+                  border-color: var(--defect-info);
+                }
+                
+                &.priority-low {
+                  background: rgba(82, 196, 26, 0.1);
+                  color: #52c41a;
+                  border-color: #52c41a;
+                }
+                
+                &.priority-medium {
+                  background: rgba(245, 158, 11, 0.1);
+                  color: var(--defect-warning);
+                  border-color: var(--defect-warning);
+                }
+                
+                &.priority-high {
+                  background: color-mix(in srgb, var(--defect-danger) 25%, black);
+                  color: var(--on-accent);
+                  border-color: var(--defect-danger);
+                }
+                
+                &.priority-critical {
+                  background: color-mix(in srgb, var(--defect-danger) 35%, black);
+                  color: var(--on-accent);
+                  border-color: var(--defect-danger);
+                }
+              }
+            }
+          }
+          
+          .detail-content {
+            .detail-item {
+              margin-bottom: var(--defect-spacing-lg);
+              
+              &:last-child {
+                margin-bottom: 0;
+              }
+              
+              label {
+                font-weight: 600;
+                color: var(--defect-text-secondary);
+                font-size: 14px;
+                display: block;
+                margin-bottom: var(--defect-spacing-xs);
+              }
+              
+              .value {
+                color: var(--defect-text-primary);
+                font-size: 14px;
+                line-height: 1.6;
+                
+                &.description {
+                  background: var(--defect-bg-tertiary);
+                  padding: var(--defect-spacing);
+                  border-radius: var(--defect-radius);
+                  border-left: 3px solid var(--defect-primary);
+                  white-space: pre-wrap;
+                }
+                
+                &.overdue {
+                  color: var(--defect-danger);
+                  font-weight: 600;
+                }
+              }
+              
+              .el-tag {
+                font-weight: 600;
+                border-radius: var(--defect-radius);
+                display: inline-flex;
+                align-items: center;
+                gap: var(--defect-spacing-xs);
+              }
+            }
+          }
+          
+          /* 鏍囩瀹瑰櫒鏍峰紡 */
+          .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--defect-spacing-sm);
+            
+            .tag-item {
+              font-weight: 500;
+              border-radius: var(--defect-radius);
+              background: var(--defect-bg-tertiary);
+              color: var(--defect-text-primary);
+              border: 1px solid var(--defect-border);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ===== 鍝嶅簲寮忚璁?===== */
+@media (max-width: 768px) {
+  .defect-management {
+    .page-header {
+      padding: var(--defect-spacing) var(--defect-spacing-md);
+      flex-direction: column;
+      gap: var(--defect-spacing);
+      align-items: flex-start;
+      
+      .header-left {
+        width: 100%;
+        
+        .page-title {
+          font-size: 20px;
+        }
+      }
+      
+      .header-right {
+        width: 100%;
+        
+        .el-button {
+          width: 100%;
+          justify-content: center;
+          min-height: 44px;
+        }
+      }
+    }
+    
+    .page-content {
+      padding: var(--defect-spacing-md);
+      /* 绉诲姩绔‘淇濆唴瀹逛笉琚ご閮ㄩ伄鎸?*/
+      margin-top: 0;
+      
+      .defect-form-container,
+      .defect-detail-container {
+        .defect-form {
+          padding: var(--defect-spacing-md);
+          
+          .form-section {
+            margin-bottom: var(--defect-spacing-lg);
+            
+            .section-header {
+              .section-title {
+                font-size: 16px;
+              }
+            }
+            
+            .el-form-item {
+              margin-bottom: var(--defect-spacing-md);
+              
+              .el-form-item__label {
+                font-size: 14px;
+                line-height: 1.4;
+                margin-bottom: 8px;
+              }
+            }
+          }
+        }
+        
+        .defect-detail .detail-section {
+          padding: var(--defect-spacing-md);
+        }
+        
+        .form-actions {
+          flex-direction: column;
+          gap: var(--defect-spacing);
+          padding: var(--defect-spacing-md) 0;
+          
+          .el-button {
+            width: 100%;
+            margin: 0;
+            min-height: 44px;
+            font-size: 16px;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* 瓒呭皬灞忓箷浼樺寲 */
+@media (max-width: 480px) {
+  .defect-management {
+    .page-header {
+      padding: var(--defect-spacing-sm) var(--defect-spacing);
+      
+      .header-left {
+        .page-title {
+          font-size: 18px;
+        }
+      }
+    }
+    
+    .page-content {
+      padding: var(--defect-spacing-sm);
+      
+      .defect-form-container {
+        .defect-form {
+          padding: var(--defect-spacing);
+          
+          .form-section {
+            .section-header {
+              .section-title {
+                font-size: 15px;
+              }
+            }
+            
+            .el-form-item {
+              .el-form-item__label {
+                font-size: 13px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* 骞虫澘璁惧浼樺寲 */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .defect-management {
+    .page-content {
+      max-width: 100%;
+      padding: var(--defect-spacing-lg);
+      
+      .defect-form-container,
+      .defect-detail-container {
+        .defect-form,
+        .defect-detail {
+          padding: var(--defect-spacing-xl);
+        }
+      }
+    }
+  }
+}
+
+/* ===== 鍔ㄧ敾鏁堟灉 ===== */
+.defect-management {
+  .page-content {
+    animation: fadeInUp 0.3s ease-out;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== 鍔犺浇鐘舵€佹牱寮?===== */
+.defect-management {
+  .page-content {
+    position: relative;
+    
+    :deep(.el-loading-mask) {
+      border-radius: var(--defect-radius-lg);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(4px);
+    }
+    
+    :deep(.el-loading-spinner) {
+      .el-loading-text {
+        color: var(--defect-primary);
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+/* ===== 姝ラ瀹瑰櫒鏍峰紡 ===== */
+.defect-management {
+  .steps-container {
+    border: 1px solid var(--defect-border);
+    border-radius: var(--defect-radius);
+    padding: var(--defect-spacing);
+    background: var(--defect-bg-secondary);
+  }
+  
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: var(--defect-spacing-sm);
+    margin-bottom: var(--defect-spacing-sm);
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  .step-number {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--defect-primary);
+    color: var(--on-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  
+  .step-input {
+    flex: 1;
+  }
+  
+  .add-step-btn-inline {
+    margin-left: var(--defect-spacing-sm);
+    flex-shrink: 0;
+  }
+}
+
+/* ===== 婊氬姩鏉℃牱寮?===== */
+.defect-management {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--defect-bg-tertiary);
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--defect-border);
+    border-radius: 3px;
+    
+    &:hover {
+      background: var(--defect-text-tertiary);
+    }
+  }
+}
+
+/* ===== 瀵屾枃鏈唴瀹规牱寮?===== */
+.defect-management {
+  .rich-content {
+    line-height: 1.6;
+    
+    // 鍥剧墖鏍峰紡
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--defect-radius);
+      box-shadow: var(--defect-shadow);
+      margin: var(--defect-spacing-sm) 0;
+      display: block;
+    }
+    
+    // 娈佃惤鏍峰紡
+    p {
+      margin: var(--defect-spacing-sm) 0;
+      
+      &:first-child {
+        margin-top: 0;
+      }
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+    
+    // 鍒楄〃鏍峰紡
+    ul, ol {
+      margin: var(--defect-spacing-sm) 0;
+      padding-left: var(--defect-spacing-lg);
+    }
+    
+    // 閾炬帴鏍峰紡
+    a {
+      color: var(--defect-primary);
+      text-decoration: none;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+    
+    // 浠ｇ爜鏍峰紡
+    code {
+      background: var(--defect-bg-tertiary);
+      padding: 2px 4px;
+      border-radius: var(--defect-radius-sm);
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+    
+    pre {
+      background: var(--defect-bg-tertiary);
+      padding: var(--defect-spacing);
+      border-radius: var(--defect-radius);
+      overflow-x: auto;
+      
+      code {
+        background: none;
+        padding: 0;
+      }
+    }
+  }
+  
+  // 鎻忚堪鎻愮ず鏍峰紡
+  .description-tip {
+    margin-top: var(--defect-spacing-sm);
+    padding: var(--defect-spacing-sm);
+    background: var(--defect-bg-tertiary);
+    border-radius: var(--defect-radius);
+    border-left: 3px solid var(--defect-primary);
+  }
+}
+
